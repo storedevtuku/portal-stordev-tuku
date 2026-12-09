@@ -2,15 +2,104 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Stordev Tuku">
+    <meta name="application-name" content="Store Development Tuku">
     <title>Store Development Tuku — Mengalihkan ke Portal...</title>
+
+    <!-- App Icons & PWA Manifest -->
+    <link id="appFavicon" rel="icon" type="image/png" href="">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+    <link id="appManifest" rel="manifest" href="">
 
     <!-- Pengalihan otomatis langsung ke Google Apps Script Web App -->
     <meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec">
 
     <script>
-        // Pengalihan instan via JavaScript agar tidak menumpuk riwayat browser
+        // Ganti dengan link gambar PNG logo Tuku jika ingin memakai logo gambar sendiri (misal './logo.png')
+        const CUSTOM_LOGO_URL = '';
+
+        function buildDefaultPngIcon() {
+            try {
+                const size = 512;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+
+                const grad = ctx.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#4f46e5');
+                grad.addColorStop(1, '#1e1b4b');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, size, size);
+
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+                ctx.beginPath();
+                ctx.arc(size * 0.82, size * 0.18, size * 0.34, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.roundRect(116, 118, 280, 56, 18);
+                ctx.fill();
+
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 22;
+                ctx.lineJoin = 'round';
+                ctx.strokeRect(138, 174, 236, 152);
+
+                ctx.fillStyle = '#fbbf24';
+                ctx.beginPath();
+                ctx.roundRect(156, 360, 200, 58, 16);
+                ctx.fill();
+
+                ctx.fillStyle = '#1e1b4b';
+                ctx.font = 'bold 34px -apple-system, BlinkMacSystemFont, Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('TUKU SD', size / 2, 390);
+
+                return canvas.toDataURL('image/png');
+            } catch (e) {
+                return '';
+            }
+        }
+
         (function () {
+            const iconUrl = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim())
+                ? CUSTOM_LOGO_URL.trim()
+                : buildDefaultPngIcon();
+
+            if (iconUrl) {
+                const fav = document.getElementById('appFavicon');
+                const apple = document.getElementById('appleTouchIcon');
+                const manifest = document.getElementById('appManifest');
+                if (fav) fav.href = iconUrl;
+                if (apple) apple.href = iconUrl;
+                if (manifest && window.Blob && window.URL) {
+                    try {
+                        const manifestObj = {
+                            name: 'Store Development Tuku',
+                            short_name: 'Stordev Tuku',
+                            start_url: window.location.href,
+                            display: 'standalone',
+                            background_color: '#f8fafc',
+                            theme_color: '#4f46e5',
+                            icons: [
+                                { src: iconUrl, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+                                { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+                            ]
+                        };
+                        manifest.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' }));
+                    } catch (e) {}
+                }
+            }
+
+            // Pengalihan instan via JavaScript
             const targetUrl = "https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec";
             try {
                 window.location.replace(targetUrl);
