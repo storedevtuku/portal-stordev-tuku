@@ -10,16 +10,13 @@
     <meta name="application-name" content="Store Development Tuku">
     <title>Store Development Tuku — Mengalihkan ke Portal...</title>
 
-    <!-- App Icons & PWA Manifest -->
-    <link id="appFavicon" rel="icon" type="image/png" href="">
-    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="">
+    <!-- App Icons & PWA Manifest (statis agar langsung terbaca iOS Safari & Android) -->
+    <link id="appFavicon" rel="icon" type="image/png" href="./logo.png">
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="./logo.png">
     <link id="appManifest" rel="manifest" href="">
 
-    <!-- Pengalihan otomatis langsung ke Google Apps Script Web App -->
-    <meta http-equiv="refresh" content="0; url=https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec">
-
     <script>
-        // Ganti dengan link gambar PNG logo Tuku jika ingin memakai logo gambar sendiri (misal './logo.png')
+        // Menggunakan file logo.png yang ada di repository GitHub
         const CUSTOM_LOGO_URL = './logo.png';
 
         function buildDefaultPngIcon() {
@@ -70,6 +67,20 @@
         }
 
         (function () {
+            const targetUrl = "https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec";
+            const isInstallMode = window.location.search.indexOf('install=1') !== -1;
+            const isStandalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+            // Jika bukan mode pasang ikon (atau sudah dibuka dari ikon Home Screen), langsung alihkan
+            if (!isInstallMode || isStandalone) {
+                try {
+                    window.location.replace(targetUrl);
+                } catch (err) {
+                    window.location.href = targetUrl;
+                }
+                return;
+            }
+
             const iconUrl = (CUSTOM_LOGO_URL && CUSTOM_LOGO_URL.trim())
                 ? CUSTOM_LOGO_URL.trim()
                 : buildDefaultPngIcon();
@@ -85,7 +96,7 @@
                         const manifestObj = {
                             name: 'Store Development Tuku',
                             short_name: 'Stordev Tuku',
-                            start_url: window.location.href,
+                            start_url: window.location.origin + window.location.pathname,
                             display: 'standalone',
                             background_color: '#f8fafc',
                             theme_color: '#4f46e5',
@@ -97,14 +108,6 @@
                         manifest.href = URL.createObjectURL(new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' }));
                     } catch (e) {}
                 }
-            }
-
-            // Pengalihan instan via JavaScript
-            const targetUrl = "https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec";
-            try {
-                window.location.replace(targetUrl);
-            } catch (err) {
-                window.location.href = targetUrl;
             }
         })();
     </script>
@@ -176,11 +179,11 @@
     </style>
 </head>
 <body>
-    <!-- Tampilan cadangan jika pengalihan otomatis tertahan browser -->
+    <!-- Tampilan pemasangan ikon Home Screen (?install=1) & cadangan redirect -->
     <main class="card">
-        <div class="spinner" aria-hidden="true"></div>
+        <img src="./logo.png" alt="Logo Store Development Tuku" style="width:72px;height:72px;border-radius:18px;object-fit:cover;margin:0 auto 16px;border:1px solid #e2e8f0;" onerror="this.style.display='none'">
         <h1>Store Development Tuku</h1>
-        <p>Sedang mengarahkan Anda ke Portal Dokumen Admin. Jika halaman tidak berpindah otomatis, silakan klik tombol di bawah ini.</p>
+        <p id="statusDesc">Untuk memasang ikon ke Layar Utama HP: ketuk tombol <strong>Share (kotak panah atas)</strong> di browser, lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.</p>
         <a class="btn" href="https://script.google.com/a/macros/tuku.coffee/s/AKfycbzyRd7r1Vs7hiCIltt87b_UvHkwwQCK0ewZGNZsX2GfwHrttW1sEgGckOVYkt_AiQkxvw/exec">
             Buka Portal Sekarang
         </a>
