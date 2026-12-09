@@ -695,10 +695,10 @@ function doPost(e) {
             // Application State
             let documents = [];
             let selectedFile = null;
-            let gasUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL) |https://script.google.com/macros/s/AKfycbw26Inaai8pQwHlAMx4MVOH9DtowdXz8qc-GXSysvR41qp0SsfMpDD5in1AGD-W_1ztTQ/exec| '';
-            let sheetUrl = localStorage.getItem(STORAGE_KEYS.SHEET_URL) |https://docs.google.com/spreadsheets/d/1Tggw_E59eJmMGLqiRqj2YfrRpb25yS-uKmfiLoPFDKU/edit?usp=sharing| '';
-            let driveFolderId = localStorage.getItem(STORAGE_KEYS.DRIVE_FOLDER_ID) |https://drive.google.com/drive/folders/1qx4eXwnJ2SOSH_xJWkGOyK6gjWhAoWnP?usp=drive_link| '';
-
+            let gasUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL) || 'https://script.google.com/macros/s/AKfycbw26Inaai8pQwH1AMx4MVOH9DtowdXz8qc-GXSysvR41qp0SsfMpDD5in1AGD-W_1ztTQ/exec';
+            let sheetUrl = localStorage.getItem(STORAGE_KEYS.SHEET_URL) || 'https://docs.google.com/spreadsheets/d/1Tggw_E59eJmMGLqiRqj2YfrRpb25yS-uKmfiLoPFDKU/edit?usp=sharing';
+            let driveFolderId = localStorage.getItem(STORAGE_KEYS.DRIVE_FOLDER_ID) || 'https://drive.google.com/drive/folders/1qx4eXwnJ2SOSH_xJWkGOyK6gjWhAoWnP?usp=drive_link';
+            
             // Initial Sample Data for Demo Mode
             const INITIAL_DEMO_DOCS = [
                 {
